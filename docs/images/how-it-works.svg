@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>How Kept turns a GitHub change into a new PDF at the same link</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#645c52"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="560" rx="16" fill="#ebe4d6"/>
+
+  <!-- Column headers -->
+  <g font-size="13" font-weight="600" fill="#1f6a4a" letter-spacing="1.5">
+    <text x="40" y="44">1  GITHUB</text>
+    <text x="270" y="44">2  READ</text>
+    <text x="620" y="44">3  SAVE</text>
+    <text x="800" y="44">4  WRITE</text>
+    <text x="990" y="44">5  SHARE</text>
+  </g>
+
+  <!-- 1 GitHub -->
+  <rect x="40" y="64" width="190" height="166" rx="10" fill="#fffdf8" stroke="#cfc6b6"/>
+  <text x="60" y="96" font-size="18" font-weight="700" fill="#211c16">Your repositories</text>
+  <text x="60" y="124" font-size="14" fill="#645c52">Public and, if you allow,</text>
+  <text x="60" y="144" font-size="14" fill="#645c52">private projects.</text>
+  <text x="60" y="176" font-size="13" fill="#645c52">Kept reads metadata,</text>
+  <text x="60" y="194" font-size="13" fill="#645c52">README, languages,</text>
+  <text x="60" y="212" font-size="13" fill="#645c52">releases and commits.</text>
+
+  <!-- triggers -->
+  <rect x="40" y="250" width="190" height="78" rx="10" fill="#f3fff8" stroke="#1f6a4a"/>
+  <text x="60" y="280" font-size="15" font-weight="700" fill="#211c16">Push or release</text>
+  <text x="60" y="304" font-size="13" fill="#645c52">Webhook, when a hook can</text>
+  <text x="60" y="320" font-size="13" fill="#645c52">be installed</text>
+  <rect x="40" y="346" width="190" height="78" rx="10" fill="#f3fff8" stroke="#1f6a4a"/>
+  <text x="60" y="376" font-size="15" font-weight="700" fill="#211c16">Regular check</text>
+  <text x="60" y="400" font-size="13" fill="#645c52">Every 10 minutes with an</text>
+  <text x="60" y="416" font-size="13" fill="#645c52">ETag, or when a link opens</text>
+  <text x="40" y="456" font-size="13" fill="#645c52" font-style="italic">Either one starts a rebuild.</text>
+
+  <!-- 2 Read -->
+  <rect x="270" y="64" width="310" height="150" rx="10" fill="#fffdf8" stroke="#cfc6b6"/>
+  <text x="290" y="96" font-size="18" font-weight="700" fill="#211c16">Kept server</text>
+  <text x="290" y="124" font-size="14" fill="#645c52">Reads each chosen repository through</text>
+  <text x="290" y="144" font-size="14" fill="#645c52">GitHub's REST API. A good README is</text>
+  <text x="290" y="164" font-size="14" fill="#645c52">enough. A thin one needs a closer look:</text>
+
+  <rect x="270" y="250" width="150" height="174" rx="10" fill="#fffdf8" stroke="#cfc6b6"/>
+  <text x="286" y="278" font-size="15" font-weight="700" fill="#211c16">Public, thin</text>
+  <text x="286" y="302" font-size="13" fill="#645c52">The server reads up</text>
+  <text x="286" y="320" font-size="13" fill="#645c52">to 2 manifests and</text>
+  <text x="286" y="338" font-size="13" fill="#645c52">5 source files, then</text>
+  <text x="286" y="356" font-size="13" fill="#645c52">writes a conclusion.</text>
+  <text x="286" y="384" font-size="13" fill="#645c52">Source is not saved.</text>
+
+  <rect x="430" y="250" width="150" height="174" rx="10" fill="#fffdf8" stroke="#9c4328"/>
+  <text x="446" y="278" font-size="15" font-weight="700" fill="#211c16">Private, thin</text>
+  <text x="446" y="302" font-size="13" fill="#645c52">Your browser fetches</text>
+  <text x="446" y="320" font-size="13" fill="#645c52">the files and Gemma</text>
+  <text x="446" y="338" font-size="13" fill="#645c52">reads them there.</text>
+  <text x="446" y="366" font-size="13" fill="#9c4328" font-weight="600">Only a short</text>
+  <text x="446" y="384" font-size="13" fill="#9c4328" font-weight="600">conclusion is sent.</text>
+
+  <!-- 3 Save -->
+  <rect x="620" y="64" width="140" height="360" rx="10" fill="#fffdf8" stroke="#cfc6b6"/>
+  <text x="638" y="96" font-size="18" font-weight="700" fill="#211c16">Tiger Data</text>
+  <text x="638" y="124" font-size="13" fill="#645c52">TimescaleDB</text>
+  <text x="638" y="142" font-size="13" fill="#645c52">hypertables</text>
+  <text x="638" y="180" font-size="13" fill="#211c16" font-weight="600">Signals</text>
+  <text x="638" y="198" font-size="13" fill="#645c52">stars, forks,</text>
+  <text x="638" y="216" font-size="13" fill="#645c52">commits, releases</text>
+  <text x="638" y="252" font-size="13" fill="#211c16" font-weight="600">Readings</text>
+  <text x="638" y="270" font-size="13" fill="#645c52">one conclusion</text>
+  <text x="638" y="288" font-size="13" fill="#645c52">per project</text>
+  <text x="638" y="324" font-size="13" fill="#645c52">History gives</text>
+  <text x="638" y="342" font-size="13" fill="#645c52">"stars went from</text>
+  <text x="638" y="360" font-size="13" fill="#645c52">12 to 40"</text>
+
+  <!-- 4 Write -->
+  <rect x="800" y="64" width="150" height="360" rx="10" fill="#fffdf8" stroke="#cfc6b6"/>
+  <text x="818" y="96" font-size="18" font-weight="700" fill="#211c16">Resume</text>
+  <text x="818" y="124" font-size="13" fill="#645c52">Composed from the</text>
+  <text x="818" y="142" font-size="13" fill="#645c52">saved context, not</text>
+  <text x="818" y="160" font-size="13" fill="#645c52">the raw response.</text>
+  <text x="818" y="198" font-size="13" fill="#211c16" font-weight="600">Each link keeps</text>
+  <text x="818" y="216" font-size="13" fill="#645c52">its own role and</text>
+  <text x="818" y="234" font-size="13" fill="#645c52">brief, applied on</text>
+  <text x="818" y="252" font-size="13" fill="#645c52">every rebuild.</text>
+  <text x="818" y="290" font-size="13" fill="#645c52">The role picks and</text>
+  <text x="818" y="308" font-size="13" fill="#645c52">orders projects;</text>
+  <text x="818" y="326" font-size="13" fill="#645c52">"Never mention…"</text>
+  <text x="818" y="344" font-size="13" fill="#645c52">leaves things out.</text>
+
+  <!-- 5 Share -->
+  <rect x="990" y="64" width="170" height="160" rx="10" fill="#1f6a4a"/>
+  <text x="1008" y="96" font-size="18" font-weight="700" fill="#f3fff8">Same link</text>
+  <text x="1008" y="128" font-size="14" fill="#f3fff8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">/r/&lt;slug&gt;.pdf</text>
+  <text x="1008" y="152" font-size="14" fill="#f3fff8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">/r/&lt;slug&gt;</text>
+  <text x="1008" y="184" font-size="13" fill="#d7eee2">The latest saved</text>
+  <text x="1008" y="202" font-size="13" fill="#d7eee2">resume, every time.</text>
+  <rect x="990" y="250" width="170" height="174" rx="10" fill="#fffdf8" stroke="#cfc6b6"/>
+  <text x="1008" y="278" font-size="15" font-weight="700" fill="#211c16">Someone opens it</text>
+  <text x="1008" y="302" font-size="13" fill="#645c52">They get the PDF as</text>
+  <text x="1008" y="320" font-size="13" fill="#645c52">it is now. An old</text>
+  <text x="1008" y="338" font-size="13" fill="#645c52">check also schedules</text>
+  <text x="1008" y="356" font-size="13" fill="#645c52">a new one.</text>
+
+  <!-- arrows -->
+  <g stroke="#645c52" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M230 139 H266"/>
+    <path d="M345 214 V246"/>
+    <path d="M505 214 V246"/>
+    <path d="M580 139 H616"/>
+    <path d="M345 424 C345 470 650 470 650 428"/>
+    <path d="M580 337 H616"/>
+    <path d="M760 244 H796"/>
+    <path d="M950 144 H986"/>
+    <path d="M1075 224 V246"/>
+  </g>
+  <path d="M230 289 H250 M230 385 H250 V139" stroke="#645c52" stroke-width="2" fill="none"/>
+  <path d="M1075 424 V500 H135 V428" stroke="#1f6a4a" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow)"/>
+  <text x="560" y="522" font-size="13" fill="#1f6a4a" text-anchor="middle">Opening a link whose last check is older than the poll interval asks GitHub again</text>
+</svg>
