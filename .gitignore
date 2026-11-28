@@ -12,3 +12,5 @@ scripts/*walkthrough*
 scripts/*preview*
 scripts/layout-screenshots.mjs
 scripts/nav-audit.mjs
+.cursor/
+.claude/
