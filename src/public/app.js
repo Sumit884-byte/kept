@@ -339,7 +339,7 @@ function banner() {
 function guestBanner() {
   if (!state.me?.account?.preview) return ''
   const connect = state.me?.githubReady
-    ? `<a class="guest-connect" href="/api/auth/github?visibility=all">${esc(copy.guest.connectGitHub)}</a>`
+    ? `<a class="guest-connect" href="/api/auth/github?visibility=all">${esc(copy.guest.connectGitHub)}</a> (<a class="guest-connect" href="/api/auth/github?visibility=public">${esc(copy.guest.connectPublic)}</a>)`
     : ''
   return `<p class="guest-banner" role="status">${esc(copy.guest.banner)} ${connect}${connect ? ' · ' : ''}<a href="/join" data-go="/join">${esc(copy.guest.signUp)}</a>.</p>`
 }
@@ -380,7 +380,7 @@ function viewStart() {
   const canConnectGithub = Boolean(state.me?.account) || !state.me?.signInReady
   const connect = ready
     ? (canConnectGithub
-      ? `<button class="button" type="submit">${esc(copy.start.connect)}</button>`
+      ? `<button class="button" type="submit" name="visibility" value="all">${esc(copy.start.connect)}</button><button class="button secondary" type="submit" name="visibility" value="public">${esc(copy.start.connectPublic)}</button>`
       : `<a class="button" href="${loginFirst}" data-go="${loginFirst}">${esc(copy.nav.login)}</a>`)
     : `<p class="quiet">${esc(copy.start.notReady)}</p>`
   return `<section class="panel">
@@ -389,6 +389,7 @@ function viewStart() {
     <p>${esc(copy.start.publicModel)}</p>
     <p>${esc(copy.start.privateModel)}</p>
     <p>${esc(copy.start.both)}</p>
+    ${ready ? `<p class="quiet">${esc(copy.start.publicOnly)}</p>` : ''}
     ${banner()}
     <form id="start-form">
       <div class="actions">
@@ -1678,7 +1679,8 @@ document.addEventListener('submit', async (event) => {
       go(`/sign-in?next=${encodeURIComponent('/start')}`)
       return
     }
-    window.location.href = '/api/auth/github?visibility=all'
+    const visibility = event.submitter?.value === 'public' ? 'public' : 'all'
+    window.location.href = `/api/auth/github?visibility=${visibility}`
     return
   }
   if (form.id === 'guest-github-form') {

@@ -12,20 +12,32 @@ export function authCookie(name, value, maxAge) {
   return parts.join('; ')
 }
 
-export function githubAuthorizeUrl(nonce) {
+// `public` asks GitHub for public repositories only; anything else asks for private ones too.
+export function authVisibility(value) {
+  return value === 'public' ? 'public' : 'all'
+}
+
+export function githubScope(visibility) {
+  return authVisibility(visibility) === 'public'
+    ? 'read:user user:email public_repo'
+    : 'read:user user:email repo'
+}
+
+export function githubAuthorizeUrl(nonce, visibility = 'all') {
   const url = new URL('https://github.com/login/oauth/authorize')
   url.searchParams.set('client_id', config.githubClientId)
   url.searchParams.set('redirect_uri', github.callbackUrl())
-  url.searchParams.set('scope', 'read:user user:email repo')
+  url.searchParams.set('scope', githubScope(visibility))
   url.searchParams.set('state', nonce)
   return url.toString()
 }
 
-export function githubStart() {
+export function githubStart(requested) {
   const nonce = crypto.randomBytes(16).toString('hex')
+  const visibility = authVisibility(requested)
   return {
-    location: githubAuthorizeUrl(nonce),
-    cookie: authCookie('kept_oauth', signPayload({ nonce, visibility: 'all', exp: Date.now() + 10 * 60 * 1000 }), 600),
+    location: githubAuthorizeUrl(nonce, visibility),
+    cookie: authCookie('kept_oauth', signPayload({ nonce, visibility, exp: Date.now() + 10 * 60 * 1000 }), 600),
   }
 }
 
