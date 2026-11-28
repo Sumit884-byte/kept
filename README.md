@@ -4,7 +4,11 @@ Kept turns the work you publish on GitHub into a resume PDF with a stable link. 
 
 The pages speak in plain language. This file is the technical map.
 
+![The Kept home page: "Send one link. It still tells the truth later." with an example resume beside it](docs/images/landing.png)
+
 ## What happens when GitHub changes
+
+![How a change reaches the PDF: GitHub repositories are read by the Kept server (or, for private projects with a thin README, by Gemma in your browser), saved in Tiger Data, composed into a resume for each link's role and brief, and served at the same /r/<slug>.pdf address. A webhook or a regular check starts each rebuild.](docs/images/how-it-works.svg)
 
 1. The person connects GitHub with OAuth. "Connect GitHub" asks for `read:user`, `user:email`, and `repo`. The `repo` scope is what the GitHub API requires in order to read private repositories and to install a hook. "Public projects only" (`/api/auth/github?visibility=public`) asks for `public_repo` in place of `repo`, so the token cannot read private repositories. That account is marked as unable to read private projects, and choosing "Public and private projects" later offers the full grant. The studio then chooses a visibility for that link: public projects only, or public and private. A link set to public does not list private repositories, even though the token can see them.
 2. In the studio they pick repositories and write a brief for that version of the resume. Each link stores its own brief and role, so one person can keep a design version and an engineering version. The studio offers two choices: "Only public projects" and "Public and private projects." Profile repositories named `owner/owner` are not offered. Disabled repositories are not listed. The project list from GitHub has a name, description, language, and star count. It does not yet have a conclusion. With no role, an empty selection fills with every non-fork project in that visibility. With a role, the page pre-selects up to eight projects by matching the role against that list. If nothing matches, it falls back to the non-fork projects. The project list stays closed until "Leave some out." Forks can be dropped with "Leave out copies." A guest session starts on "Public and private projects" and uses the bundled sample list. Connecting GitHub on that session clears the sample flag. A GitHub id is treated as connected when it does not start with `preview:` or `clerk:`, including an older row that still has the sample flag set. The browser stores the pair in `localStorage` under `kept.binding`: the login, whether it is still a guest, and whether GitHub is connected. The next visit uses that pair before `/api/me` answers. When the pair changes, the sample projects, the link list, and the studio form are cleared and loaded again for the GitHub account. Leaving guest mode removes the pair.
@@ -14,6 +18,10 @@ The pages speak in plain language. This file is the technical map.
 6. The numbers and the conclusion are saved in Tiger Data. The resume is composed from that saved context, not from the raw GitHub response.
 7. `https://your-host/r/<slug>.pdf` renders the latest saved resume. Opening the link also schedules a check when the last check is older than the poll interval. The static example slug `keptsample` does not. A private conclusion is refreshed only while the person's browser is open, because that is where Gemma runs.
 
+| Shape a version in the studio | Get one link that keeps working |
+| --- | --- |
+| ![The studio: choose public or public and private projects, leave some out, then say the role and how to write it](docs/images/studio.png) | ![A link page: the PDF address with a Copy link button, and the real PDF beside it](docs/images/link.png) |
+
 Updates are discovered in two ways, both through GitHub's own API:
 
 - **Polling.** On a long-running process (`npm start`, including Render) a timer asks which links are due. The interval defaults to 10 minutes and is never shorter than 15 seconds between ticks. Each check calls `GET /repos/{owner}/{repo}` with the stored `ETag`. A `304` means nothing changed. A new `pushed_at` triggers a rebuild. Opening `/r/<slug>` schedules the same check, including on Vercel, where there is no background timer.
@@ -22,6 +30,8 @@ Updates are discovered in two ways, both through GitHub's own API:
 ## How a role chooses projects
 
 The text box labeled "How should this version be written?" is the customizable brief. It is stored on the link and applied on every rebuild.
+
+![The same two projects written three ways: a backend engineer version, a product designer version, and a data engineer version that leaves the private project out](docs/images/versions.png)
 
 Without a writing model, Kept still uses it:
 
