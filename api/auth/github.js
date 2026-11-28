@@ -10,7 +10,7 @@ export default function handler(req, res) {
     res.redirect('/start?notice=setup')
     return
   }
-  const started = githubStart()
+  const started = githubStart(req.query?.visibility)
   res.setHeader('Set-Cookie', started.cookie)
   res.setHeader('Cache-Control', 'no-store')
   res.redirect(started.location)

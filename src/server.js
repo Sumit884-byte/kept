@@ -10,6 +10,7 @@ import * as github from './github.js'
 import { GithubError, verifyGithubSignature } from './github.js'
 import { applyLocalReadings, refreshLink } from './jobs.js'
 import { exampleResume } from './example.js'
+import { authVisibility, githubAuthorizeUrl } from './githubAuth.js'
 import { accountFromRequest, createGuestSession, endKeptSession, savePerson, signedInAccount } from './fastRoutes.js'
 import { renderPdf, fileName } from './pdf.js'
 import { placeForks, readableResume, withSkills, withStars } from './resume.js'
@@ -434,16 +435,10 @@ export function buildApp() {
     if (!allow(`auth:${clientIp(req)}`, 20, 60_000)) {
       return res.status(429).json({ message: copy.errors.slowDown })
     }
-    const visibility = 'all'
+    const visibility = authVisibility(req.query.visibility)
     const nonce = crypto.randomBytes(16).toString('hex')
     setCookie(res, 'kept_oauth', signPayload({ nonce, visibility, exp: Date.now() + 10 * 60 * 1000 }), 600)
-    const scope = 'read:user user:email repo'
-    const url = new URL('https://github.com/login/oauth/authorize')
-    url.searchParams.set('client_id', config.githubClientId)
-    url.searchParams.set('redirect_uri', github.callbackUrl())
-    url.searchParams.set('scope', scope)
-    url.searchParams.set('state', nonce)
-    return res.redirect(url.toString())
+    return res.redirect(githubAuthorizeUrl(nonce, visibility))
   })
 
   app.get('/github/auth/callback', wrap(async (req, res) => {
